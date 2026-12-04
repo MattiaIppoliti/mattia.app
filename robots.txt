@@ -4,4 +4,4 @@ Allow: /
 # Keep internal/dev artifacts out of the index
 Disallow: /test-results/
 
-Sitemap: https://mattia.app/sitemap.xml
+Sitemap: https://mattiaippoliti.github.io/mattia.app/sitemap.xml

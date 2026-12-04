@@ -2,65 +2,65 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://mattia.app/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mattia.app/about/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/about/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mattia.app/it/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/it/</loc>
     <lastmod>2026-12-04</lastmod>
     <image:image>
-      <image:loc>https://mattia.app/assets/img/og-profile.jpg</image:loc>
+      <image:loc>https://mattiaippoliti.github.io/mattia.app/assets/img/og-profile.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://mattia.app/work/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/work/</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mattia.app/work/ciao/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/work/ciao/</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mattia.app/work/ciao-surveys/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/work/ciao-surveys/</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mattia.app/work/ciele/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/work/ciele/</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mattia.app/work/luiss/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/work/luiss/</loc>
     <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mattia.app/work/pilot-ai-isybank/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/work/pilot-ai-isybank/</loc>
   </url>
   <url>
-    <loc>https://mattia.app/accomplishments/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/accomplishments/</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mattia.app/contact/</loc>
+    <loc>https://mattiaippoliti.github.io/mattia.app/contact/</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

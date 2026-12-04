@@ -17,7 +17,7 @@
 
 <div align="center">
   
-Hi, click here: [https://mattia.app/](https://mattia.app/)
+Hi, click here: [https://mattiaippoliti.github.io/mattia.app/](https://mattiaippoliti.github.io/mattia.app/)
 
 </div>
 
@@ -66,4 +66,4 @@ Mark all boxes with X after you completed your changes:
 
 ### Enjoy!
 
-[Enjoy the website!](https://mattia.app/) 
+[Enjoy the website!](https://mattiaippoliti.github.io/mattia.app/)
