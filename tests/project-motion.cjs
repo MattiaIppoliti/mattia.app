@@ -22,6 +22,35 @@ async function navigate(page, path) {
     await page.waitForTimeout(1500);
 }
 
+async function checkHorizontalStrip(page) {
+    const viewport = page.locator('.h-strip-viewport');
+    const position = () => viewport.evaluate(el => {
+        const frame = el.getBoundingClientRect();
+        return {
+            distanceFromCenter: frame.top + frame.height / 2 - window.innerHeight / 2,
+            left: el.querySelector('img').getBoundingClientRect().left,
+        };
+    });
+    await viewport.evaluate(el => {
+        scroll.scrollTo(el.closest('.h-strip'), { duration: 0, disableLerp: true });
+    });
+    await page.mouse.move(600, 450);
+    await page.waitForTimeout(100);
+    const start = await position();
+    await page.mouse.wheel(0, 550);
+    await page.waitForFunction(left => {
+        return document.querySelector('.h-strip-img').getBoundingClientRect().left < left - 35;
+    }, start.left, { timeout: 2000 });
+    const forward = await position();
+    assert.ok(Math.abs(forward.distanceFromCenter) < 5, 'Ciao: gallery must stay centered when scrolling down');
+
+    await page.mouse.wheel(0, -250);
+    await page.waitForFunction(left => {
+        return document.querySelector('.h-strip-img').getBoundingClientRect().left > left + 20;
+    }, forward.left, { timeout: 2000 });
+    assert.ok(Math.abs((await position()).distanceFromCenter) < 5, 'Ciao: gallery must stay centered when scrolling up');
+}
+
 async function checkMotion(page, name, checkLoop) {
     const target = page.locator(selectors[name]);
     await page.evaluate(selector => {
@@ -79,6 +108,14 @@ async function checkMotion(page, name, checkLoop) {
             const page = await context.newPage();
             // Analytics do not participate in navigation or media playback.
             await page.route('**/_vercel/**', route => route.abort());
+            if (!mobile) {
+                await page.goto(baseURL, { waitUntil: 'load' });
+                await page.waitForTimeout(2500);
+                await page.evaluate(() => { window.__motionDocument = true; });
+                await navigate(page, 'work/ciao/');
+                await checkHorizontalStrip(page);
+                console.log('PASS desktop Ciao: vertical wheel pans the gallery after internal navigation');
+            }
             for (const name of Object.keys(selectors)) {
                 await page.goto(`${baseURL}/work/${name}/`, { waitUntil: 'load' });
                 await page.waitForTimeout(2500);
