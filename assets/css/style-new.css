@@ -3018,10 +3018,6 @@ html.prefers-work-columns #work .grid-columns-part {
     display: none;
 }
 
-.uil-calendar-alt-row{
-    margin-top: 3em;
-}
-
 .about-image .flex-col:nth-child(1) {
     width: 35%;
     padding-left: var(--container-padding);
@@ -3214,46 +3210,56 @@ html.prefers-work-columns #work .grid-columns-part {
     padding-bottom: calc(var(--section-padding) / 3);
 }
 
-.about-experience .row:nth-child(2) {
-    width: calc(100% + calc(var(--container-padding) / 1.5));
-    margin-left: calc(var(--container-padding) / -1.5);
+.experience-grid {
+    --experience-row-spacing: 3em;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(var(--container-padding) / 1.5);
+    margin-bottom: calc(-1 * var(--experience-row-spacing));
 }
 
-.about-experience .row:nth-child(2) .flex-col {
-    width: 33.333%;
-    padding-left: calc(var(--container-padding) / 1.5);
+.experience-item {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    padding-bottom: var(--experience-row-spacing);
 }
 
-.about-experience .row:nth-child(2) .flex-col .section-label:nth-child(1) {
-    padding-bottom: 3em;
+@supports (grid-template-rows: subgrid) {
+    .experience-item {
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+    }
 }
 
-.about-experience .row:nth-child(2) .flex-col .section-label {
+.experience-item .section-label {
     margin: 0;
+    padding-bottom: 3em;
     font-size: .8em;
 }
 
-.about-experience .row:nth-child(2) .flex-col h4 {
-    margin: 0;
-}
-
-.about-experience .row:nth-child(2) .flex-col .stripe {
+.experience-item .stripe {
     margin-bottom: 2em;
 }
 
-.about-experience .row:nth-child(2) .flex-col svg {
-    width: 1em;
-    padding: 0;
-    margin-right: .25em;
-    transform: translate(0, -.05em);
+.experience-item h4,
+.experience-item p:last-child {
+    margin: 0;
 }
 
-.about-experience .row:nth-child(2) .flex-col svg path {
-    fill: var(--color-dark);
+.experience-item .uil {
+    margin-inline-end: .25em;
 }
 
-.about-experience .row:nth-child(2) .flex-col ul:nth-child(4) {
-    padding-top: 1em;
+@media screen and (max-width: 840px) {
+    .experience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 540px) {
+    .experience-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .animate-dot {
