@@ -5,6 +5,7 @@ let scroll;
 const body = document.body;
 const select = (e) => document.querySelector(e);
 const selectAll = (e) => document.querySelectorAll(e);
+const dynamicNotchAvatarUrl = new URL('../img/mattia-portrait-128.webp', document.currentScript.src);
 //const container = select('.site-main');
 let dynamicNotchCleanup = null;
 let dynamicNotchTimeline = null;
@@ -482,8 +483,13 @@ function initPageTransitions() {
         scroll.destroy();
     });
 
+    barba.hooks.beforeOnce(({ next }) => {
+        initAccomplishmentsCount(next.container);
+    });
+
     // scroll to the top of the page
-    barba.hooks.afterEnter(() => {
+    barba.hooks.afterEnter(({ next }) => {
+        initAccomplishmentsCount(next.container);
         window.scrollTo(0, 0);
         initCookieViews();
         resetSecondCursorState();
@@ -634,6 +640,30 @@ function delay(n) {
             done();
         }, n);
     });
+}
+
+async function initAccomplishmentsCount(container) {
+    const count = container.querySelector('[data-accomplishments-count]');
+    if (!count) return;
+
+    const listSelector = '[data-accomplishments-list]';
+    const rowSelector = ':scope > li > a.row';
+    const list = container.querySelector(listSelector);
+    if (list) {
+        count.textContent = `(${list.querySelectorAll(rowSelector).length})`;
+        return;
+    }
+
+    try {
+        const response = await fetch(count.closest('a').href);
+        if (!response.ok) return;
+
+        const archive = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const archiveList = archive.querySelector(listSelector);
+        if (archiveList) count.textContent = archiveList.querySelectorAll(rowSelector).length;
+    } catch {
+        // The link stays usable if the count cannot be loaded.
+    }
 }
 
 
@@ -1643,7 +1673,7 @@ function initDynamicNotch() {
                     </svg>
                     <div class="dynamic-notch-compact">
                         <a href="/about/" class="dynamic-notch-avatar-link" aria-label="Go to about page">
-                            <img class="dynamic-notch-avatar" src="/assets/img/profile_circular_96.png" alt="Mattia Ippoliti profile picture" width="34" height="34" />
+                            <img class="dynamic-notch-avatar" src="${dynamicNotchAvatarUrl}" alt="Mattia Ippoliti profile picture" width="34" height="34" />
                         </a>
                         <div class="dynamic-notch-text">
                             <span class="dynamic-notch-name">Mattia Ippoliti</span>
