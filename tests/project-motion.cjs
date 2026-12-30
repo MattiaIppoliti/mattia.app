@@ -57,6 +57,20 @@ async function checkMotion(page, name, checkLoop) {
         scroll.scrollTo(document.querySelector(selector), { duration: 0, disableLerp: true });
     }, selectors[name]);
     await page.waitForTimeout(1200);
+    if (name === 'ciele') {
+        const { leftGap, rightGap, width, availableWidth } = await target.evaluate(video => {
+            const column = video.closest('.flex-col').getBoundingClientRect();
+            const bounds = video.getBoundingClientRect();
+            return {
+                leftGap: bounds.left - column.left,
+                rightGap: column.right - bounds.right,
+                width: bounds.width,
+                availableWidth: column.width,
+            };
+        });
+        assert.ok(Math.abs(leftGap - rightGap) < 1, 'Ciele: demo must be centered');
+        assert.ok(Math.abs(width - Math.min(availableWidth, 768)) < 1, 'Ciele: demo must fit its column');
+    }
     const position = () => target.evaluate(el => el.tagName === 'VIDEO'
         ? el.currentTime
         : -new DOMMatrix(getComputedStyle(el.querySelector('.cs-browser-page')).transform).m42);

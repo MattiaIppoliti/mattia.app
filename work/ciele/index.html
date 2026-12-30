@@ -53,7 +53,6 @@
     <link rel="preload" href="../../assets/fonts/Gulax-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
     <link href="../../assets/css/site.e82beb6a.min.css" rel="stylesheet">
-    <link href="../../assets/css/ciele-demo.css" rel="stylesheet">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -160,6 +159,26 @@
             .project-body p { max-width: none; }
             .project-figure { padding-top: 1.1em !important; }
             .project-figure img { width: 100%; height: auto; display: block; border-radius: 14px; }
+
+            /* Keep the demo layout with the Barba container. */
+            .ciele-demo-video {
+                width: min(100%, 768px);
+                aspect-ratio: 768 / 820;
+                margin-inline: auto;
+                overflow: hidden;
+                border-radius: 1rem;
+                background: #171919;
+            }
+            .ciele-demo-video video {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+            @media (max-width: 540px) {
+                .ciele-demo-video { border-radius: .75rem; }
+            }
+
             .project-meta-row { display: flex; flex-wrap: wrap; row-gap: 4.4em; }
             .project-meta-row .flex-col { width: 33.333%; min-width: 220px; padding-right: 2em; margin-bottom: 2em; }
             .project-meta-row .section-label { margin: 0; font-size: .8em; }
